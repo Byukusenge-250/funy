@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<img src="fun.png">
+<title>Fun Fact Generator</title>
+<style>
+  /* Internal CSS */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(120deg, #89f7fe, #66a6ff);
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 700px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  }
+
+  h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  button {
+    padding: 15px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ff6a00;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    opacity: 0.85;
+  }
+
+  #fact {
+    margin-top: 30px;
+    font-size: 20px;
+    min-height: 70px;
+    line-height: 1.5;
+  }
+  img{
+width: 10%;
+height: 10%;
+margin-top: -490px;
+margin-left: -290px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Fun Fact Generator</h1>
+  <button onclick="generateFact()">Generate Fun Fact</button>
+  <p id="fact"></p>
+</div>
+
+<script>
+  // Internal JS – sample facts (you can expand to 1000)
+  const facts = [
+    "A group of flamingos is called a 'flamboyance'.",
+    "Honey never spoils.",
+    "Octopuses have three hearts.",
+    "Bananas are berries, but strawberries aren’t.",
+    "Sharks existed before trees.",
+    "Some cats are allergic to humans.",
+    "Wombat poop is cube-shaped.",
+    "Sloths can hold their breath longer than dolphins.",
+    "The shortest war in history lasted 38 minutes.",
+    "Avocados are berries, but raspberries are not.",
+    "The unicorn is the national animal of Scotland.",
+    "There are more stars in the universe than grains of sand on Earth.",
+    "Butterflies can taste with their feet.",
+    "A day on Venus is longer than a year on Venus.",
+    "Mosquitoes are attracted to people who just ate bananas.",
+    "Cows have best friends and get stressed when separated.",
+    "Sea otters hold hands while sleeping to avoid drifting apart.",
+    "The fingerprints of a koala are almost indistinguishable from humans'.",
+    "Pineapples take about two years to grow.",
+    "Water makes different pouring sounds depending on its temperature.",
+    "A group of flamingos is called a flamboyance.",
+"Honey never spoils.",
+"Octopuses have three hearts.",
+"Bananas are berries, but strawberries aren’t.",
+"Sharks existed before trees.",
+"Some cats are allergic to humans.",
+"Wombat poop is cube-shaped.",
+"Sloths can hold their breath longer than dolphins.",
+"The shortest war in history lasted 38 minutes.",
+"Avocados are berries, but raspberries are not.",
+"The unicorn is the national animal of Scotland.",
+"There are more stars in the universe than grains of sand on Earth.",
+"Butteflies can taste with their feet.",
+"A day on Venus is longer than a year on Venus.",
+"Sea otters hold hands while sleeping.",
+"Cows have best friends.",
+"Koala fingerprints are almost indistinguishable from humans'.",
+"Pineapples take about two years to grow.",
+"Water makes different sounds depending on its temperature.",
+"Some turtles can breathe through their butts.",
+"Elephants can’t jump.",
+"A group of crows is called a murder.",
+"Scotland has 421 words for snow.",
+"The world’s smallest reptile is smaller than a paperclip.",
+"A jiffy is an actual unit of time.",
+"A bolt of lightning contains enough energy to toast 100,000 slices of bread.",
+"Hot water freezes faster than cold water.",
+"Butterflies can’t fly if it’s too cold.",
+"Sharks do not have bones.",
+"Fish can drown in water if there is not enough oxygen.",
+"Bananas glow blue under UV light.",
+"Wearing headphones for an hour can increase the bacteria in your ear by 700 times.",
+"The longest hiccuping spree lasted 68 years.",
+"Octopuses lay 56,000 eggs at a time.",
+"Hummingbirds are the only birds that can fly backwards.",
+"Alaska is the state with the highest percentage of people who walk to work.",
+"Tomatoes have more genes than humans.",
+"The heart of a shrimp is located in its head.",
+"Kangaroos can’t walk backwards.",
+"Butterflies taste with their feet.",
+"A snail can sleep for three years.",
+"Humans share 50% of their DNA with bananas.",
+"Rabbits can’t vomit.",
+"A rhinoceros’ horn is made of hair.",
+"Frogs can freeze solid and thaw back to life.",
+"Slugs have four noses.",
+"Bees can recognize human faces.",
+"Octopuses have nine brains.",
+"The Eiffel Tower can be 15 cm taller during the summer.",
+"There are more possible iterations of chess moves than atoms in the known universe.",
+"A cloud can weigh more than a million pounds.",
+"Cleopatra lived closer in time to the moon landing than to the building of the Great Pyramid.",
+"The average person walks the equivalent of three times around the world in a lifetime.",
+"Sea cucumbers fight with their guts.",
+"Polar bear fur is transparent, not white.",
+"Humans and giraffes have the same number of neck vertebrae.",
+"Koalas sleep up to 22 hours a day.",
+"A group of frogs is called an army.",
+"Some fungi create zombies that control ants.",
+"Butterflies are attracted to the smell of rotten fruit.",
+"Starfish can regrow their arms.",
+"The oldest known living tree is over 5,000 years old.",
+"Penguins propose with pebbles.",
+"The moon has moonquakes.",
+"Earth’s rotation is gradually slowing.",
+"Almonds are seeds of a fruit related to peaches.",
+"Camels have three eyelids.",
+"Owls can turn their heads 270 degrees.",
+"A group of unicorns is called a blessing.",
+"Jellyfish have been around longer than dinosaurs.",
+"The word ‘nerd’ was first coined by Dr. Seuss.",
+"Rats laugh when tickled.",
+"You can start a fire with ice.",
+"A full head of human hair is strong enough to support 12 tons.",
+"More than half the people in the world have never made or received a phone call.",
+"A day on Mercury lasts 59 Earth days.",
+"The first computer mouse was made of wood.",
+"Cleopatra was younger than the Great Pyramid of Giza when she ruled.",
+"Bees sometimes sting other bees.",
+"Butterflies can see red, green, and yellow but not blue.",
+"Sharks have been around for 400 million years.",
+"The longest English word is 189,819 letters long.",
+"Lobsters taste with their feet.",
+"Humans are bioluminescent but we can’t see our own glow.",
+"Birds don’t urinate.",
+"A group of kangaroos is called a mob.",
+"Peanuts are not nuts, they are legumes.",
+"An ostrich’s eye is bigger than its brain.",
+"Some cats are allergic to humans.",
+"The venom of a Brazilian wandering spider can cause painful erections.",
+"Camels store fat in their humps, not water.",
+"Octopuses have blue blood.",
+"Whale songs can be heard up to 10,000 miles away.",
+"The Earth’s core is as hot as the surface of the sun.",
+"A group of butterflies is called a kaleidoscope.",
+"Horses cannot vomit.",
+"Sloths only poop once a week.",
+"Elephants can smell water from miles away.",
+"Peacocks are male peafowl; females are peahens.",
+"A group of ravens is called a conspiracy.",
+"Snails can have thousands of teeth.",
+"Jupiter’s Great Red Spot is bigger than Earth.",
+"There are more trees on Earth than stars in the Milky Way.",
+"A giraffe’s tongue is about 20 inches long.",
+"A group of owls is called a parliament.",
+"Vending machines kill more people than sharks.",
+"The oldest known written recipe is for beer.",
+"Sea shells are made of chitin.",
+"A cheetah can accelerate faster than a sports car.",
+"Honeybees can flap their wings 200 times per second.",
+"Ants never sleep.",
+"Baboons have 32 teeth.",
+"The average person sheds about 600,000 particles of skin every hour.",
+"The Eiffel Tower was originally intended for Barcelona.",
+"A sneeze travels about 100 miles per hour.",
+"Rubber bands last longer when refrigerated.",
+"Blue whales can weigh as much as 33 elephants.",
+"The fastest land animal is the cheetah.",
+"Penguins can jump up to 6 feet in the air.",
+"Earth’s atmosphere weighs about 5.5 quadrillion tons.",
+"Earth’s magnetic field flips every 200,000 years.",
+"The first oranges weren’t orange.",
+"The unicorn is the national animal of Scotland.",
+"Butterflies taste with their feet.",
+"A lion’s roar can be heard up to 8 km away.",
+"Elephants are the only mammals that can’t jump.",
+"A group of jellyfish is called a smack.",
+"Butterflies can see red, green, and yellow but not blue.",
+"Honey bees can recognize human faces.",
+"Cows have best friends and get stressed when separated.",
+"Octopuses have three hearts.",
+"A single strand of spaghetti is called a spaghetto.",
+"A day on Venus is longer than a year on Venus.",
+"Vending machines are more deadly than sharks.",
+"The inventor of the Pringles can is buried in one.",
+"Cleopatra lived closer to the moon landing than to the pyramids’ construction.",
+"Some cats are allergic to humans.",
+"The shortest commercial flight in the world is 90 seconds long.",
+"The tongue of a blue whale can weigh as much as an elephant.",
+"Scotland’s national animal is the unicorn.",
+"Sloths can hold their breath longer than dolphins.",
+"An ostrich’s eye is bigger than its brain.",
+"There’s a basketball court above the U.S. Supreme Court.",
+"Butterflies taste with their feet.",
+"Dolphins have names for each other.",
+"The total weight of ants on Earth is greater than humans.",
+"Human saliva contains a painkiller called opiorphin.",
+"Sharks existed before trees.",
+"Koalas sleep up to 22 hours a day.",
+"Peanuts are not nuts, they’re legumes.",
+"The Eiffel Tower can be 15 cm taller during summer.",
+"Some turtles can breathe through their butts.",
+"A group of flamingos is called a flamboyance.",
+"Rabbits can’t vomit.",
+"Wombat poop is cube-shaped.",
+"Sea cucumbers fight by shooting out their own organs.",
+"Alaska is the state with the highest percentage of people who walk to work.",
+"Camels have three eyelids.",
+"The electric chair was invented by a dentist.",
+"Horses cannot vomit.",
+"Bananas are berries but strawberries aren’t.",
+"The human nose can detect over 1 trillion scents.",
+"Scorpions glow under ultraviolet light.",
+"Jellyfish evaporate in the sun because they’re 98% water.",
+"The longest hiccuping spree lasted 68 years.",
+"Slugs have four noses.",
+"Snails can sleep for three years.",
+"Ants never sleep.",
+"Peacocks are actually male peafowl.",
+"There are more stars in the universe than grains of sand on Earth.",
+"Earth’s core is as hot as the surface of the sun.",
+"Octopuses have blue blood.",
+"The oldest known tree is over 5,000 years old.",
+"Penguins propose with pebbles.",
+"A group of owls is called a parliament.",
+"The first computer mouse was made of wood.",
+"Some fungi turn ants into zombies.",
+"A group of cats is called a clowder.",
+"Water can boil and freeze at the same time.",
+"Carrots were originally purple.",
+"Elephants can smell water from miles away.",
+"Crocodiles can’t stick their tongues out.",
+"Hippopotomonstrosesquipedaliophobia is the fear of long words.",
+"Butterflies taste with their feet.",
+"A bolt of lightning is five times hotter than the sun.",
+"The oldest known recipe is for beer.",
+"Some metals are liquid at room temperature.",
+"Octopuses lay 56,000 eggs at a time.",
+"Bamboo can grow up to 3 feet in 24 hours.",
+"Earth’s magnetic field flips every 200,000 years.",
+"The moon has moonquakes.",
+"There’s a species of jellyfish that is biologically immortal.",
+"Humans share 60% of their DNA with bananas.",
+"Camels store fat in their humps, not water.",
+"Ants can carry 50 times their own weight.",
+"The shortest war in history lasted 38 minutes.",
+"Some fish cough.",
+"Venus rotates backwards compared to most planets.",
+"Some cats purr to heal themselves.",
+"Peanut butter can be converted into diamonds.",
+"The human body glows, but our eyes can’t see it.",
+"Frogs can freeze without dying.",
+"Humans have more than five senses.",
+"Sharks can detect electrical fields given off by prey.",
+"Some lizards can walk on water.",
+"The hair on your head continues to grow after death.",
+"A group of ferrets is called a business.",
+"The heart of a shrimp is located in its head.",
+"Some mushrooms glow in the dark.",
+"The average person will spend 6 months of their life waiting for red lights to turn green.",
+"The can opener was invented 48 years after the tin can.",
+"Bees sometimes sting other bees.",
+"A narwhal’s tusk reveals its health and life history.",
+"In ancient Egypt, servants were smeared with honey to attract flies away from the king.",
+"The fingerprints of koalas are almost indistinguishable from humans'.",
+"A group of unicorns is called a blessing.",
+"Polar bear fur is transparent.",
+"Horses have the largest eyes of any land mammal.",
+"The longest English word has 189,819 letters.",
+"The average lead pencil can draw a line 35 miles long.",
+"Some sea snakes can breathe through their skin.",
+"Dragonflies have been around for 300 million years.",
+"The smell of fresh cut grass is a plant distress call.",
+"Sunsets on Mars are blue.",
+"Rats laugh when tickled.",
+"Hummingbirds are the only birds that can fly backwards.",
+"The golden poison frog’s toxin can kill 10 humans.",
+"Some turtles can breathe through their butts.",
+"There’s a species of ant that never sleeps.",
+"Kangaroos can’t walk backwards.",
+"Butterflies can’t fly if it’s too cold.",
+"The world’s largest desert is Antarctica.",
+"An eagle can kill a young deer and fly away with it.",
+"Birds don’t urinate.",
+"The world’s biggest snowflake on record was 15 inches wide.",
+"Cats have over 20 muscles that control their ears.",
+"There’s a jellyfish that can essentially live forever.",
+"A group of tigers is called an ambush.",
+"Venus is the hottest planet in our solar system.",
+"Elephants are pregnant for nearly two years.",
+"Whales can communicate across entire oceans.",
+"Octopuses have nine brains.",
+"Sheep can recognize human faces.",
+"A day on Mercury lasts 59 Earth days.",
+"Some bees can recognize human faces.",
+"Earthquakes happen on other planets too.",
+"Microscopic animals called tardigrades can survive in space.",
+"Almonds are seeds of a fruit related to peaches.",
+"Some spiders can fly by ballooning on silk threads.",
+"Dogs have about 1,700 taste buds; humans have about 9,000.",
+"A snail can have thousands of teeth.",
+"The smell of chocolate increases theta brain waves.",
+"Cats spend 70% of their life sleeping.",
+"Most elephants weigh less than the tongue of a blue whale.",
+"The world’s oldest known pants are over 3,000 years old.",
+"Baby flamingos are born gray, not pink.",
+"Owls don’t have eyeballs, they have eye tubes.",
+"Some fish can walk on land.","Humans can distinguish over a trillion smells.",
+"Bees have five eyes.",
+"The human brain is sometimes more active during sleep than when awake.",
+"A group of crows is called a murder.",
+"A lion’s roar can be heard up to 8 kilometers away.",
+"Crocodiles swallow stones to help digest food.",
+"Dolphins sleep with one eye open.",
+"Fireflies produce light with no heat.",
+"Sea lions can recognize each other’s voices.",
+"Some worms can regrow lost body parts.",
+"Goldfish have a longer attention span than humans.",
+"A rabbit’s teeth never stop growing.",
+"A group of kittens is called a kindle.",
+"The average person walks about 100,000 miles in a lifetime.",
+"The world’s oldest known mascot is over 1,000 years old.",
+"A giraffe’s tongue can be up to 20 inches long.",
+"Octopuses change color to communicate.",
+"Penguins can jump six feet into the air.",
+"The longest recorded flight of a chicken was 13 seconds.",
+"The tongue of a blue whale weighs more than most elephants.",
+"Some lizards shoot blood out of their eyes to deter predators.",
+"A group of hippos is called a bloat.",
+"Camels have oval-shaped red blood cells.",
+"A group of otters is called a raft.",
+"Some turtles can live up to 150 years.",
+"Dogs sweat through their paws.",
+"A hummingbird’s heart can beat over 1,200 times per minute.",
+"Beetles make up nearly 40% of all insect species.",
+"The human eye blinks about 4,200,000 times a year.",
+"A sneeze can travel over 100 miles per hour.",
+"People are born without kneecaps.",
+"Birds are the closest living relatives to dinosaurs.",
+"Frogs drink water through their skin.",
+"Butterflies can fly up to 12 miles per hour.",
+"Some ants can create living bridges.",
+"Rats are ticklish and laugh when tickled.",
+"The oldest piece of chewing gum is over 9,000 years old.",
+"There are more fake flamingos in the world than real ones.",
+"Slugs have four noses.",
+"Frogs absorb water through their skin, not drink with mouths.",
+"The fingerprint patterns of koalas are nearly identical to humans'.",
+"A shrimp’s heart is in its head.",
+"Dogs’ noses are wet to help absorb scent chemicals.",
+"The world’s deepest postbox is in Susami Bay, Japan.",
+"The average person produces enough saliva in their lifetime to fill two swimming pools.",
+"An ostrich’s eye is bigger than its brain.",
+"The heart of a shrimp is located in its head.",
+"There are more stars in the universe than grains of sand on Earth.",
+"Some cats are allergic to humans.",
+"Rain contains vitamin B12.",
+"The average lifespan of a taste bud is about ten days.",
+"Butterflies taste with their feet.",
+"An adult human has fewer bones than a baby.",
+"Starfish have no brains.",
+"Venus rotates in the opposite direction of Earth.",
+"A day on Venus is longer than its year.",
+"Some spiders can lay eggs that hatch after over a year.",
+"Tigers have striped skin, not just striped fur.",
+"Bananas glow blue under ultraviolet light.",
+"Octopuses have three hearts.",
+"Cats have free-floating clavicle bones.",
+"Earth’s continents move about as fast as fingernails grow.",
+"The longest place name is 85 letters long.",
+"Most dust in your home is made from dead skin.",
+"Human teeth are just as strong as shark teeth.",
+"The oldest known living animal was 507 years old.",
+"Some turtles can breathe through their rear ends.",
+"Jellyfish don’t have hearts.",
+"Hippos produce red oily sweat that acts as sunscreen.",
+"Penguins mate for life.",
+"Some frogs can freeze without dying.",
+"Peanuts aren’t nuts, they’re legumes.",
+"Cows have almost panoramic vision.",
+"Birds don’t urinate.",
+"Dogs can see in color, but not as vividly as humans.",
+"A goldfish’s memory span is at least three months.",
+"Dolphins have been trained by the military.",
+"The average person forgets 90% of dreams.",
+"The majority of dust in your house is made from dead skin.",
+"Shrimp are tiny pandas of the sea.",
+"The adult human body is about 60% water.",
+"Some turtles can live to be over 200 years old.",
+"Bees have five eyes.",
+"A cloud can weigh more than a million pounds.",
+    // add more facts here until you reach 1000+
+  ];
+
+  function generateFact() {
+    const random = Math.floor(Math.random() * facts.length);
+    document.getElementById("fact").innerText = facts[random];
+  }
+</script>
+<div class="social-links">
+  <button style="background-color:#25D366; color:white; padding:10px 20px; margin:5px; border:none; border-radius:5px; cursor:pointer;"
+          onclick="window.open('https://api.whatsapp.com/send?text=Check%20this%20out!%20https://yourwebsite.com', '_blank')">
+    WhatsApp
+  </button>
+
+  <button style="background-color:#3b5998; color:white; padding:10px 20px; margin:5px; border:none; border-radius:5px; cursor:pointer;"
+          onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=https://yourwebsite.com&quote=Check%20this%20out!', '_blank')">
+    Facebook
+  </button>
+
+  <button style="background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+                 color:white; padding:10px 20px; margin:5px; border:none; border-radius:5px; cursor:pointer;"
+          onclick="alert('Instagram does not support direct text sharing. Please copy manually.'); window.open('https://www.instagram.com/', '_blank')">
+    Instagram
+  </button>
+
+  <button style="background-color:#010101; color:white; padding:10px 20px; margin:5px; border:none; border-radius:5px; cursor:pointer;"
+          onclick="alert('TikTok does not support direct text sharing. Please copy manually.'); window.open('https://www.tiktok.com/', '_blank')">
+    TikTok
+  </button>
+</div>
+</body>
+</html>
